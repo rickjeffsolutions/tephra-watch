@@ -1,0 +1,98 @@
+# tephra-watch .gitignore
+# started this properly after Nadia pushed her calibration dumps to main AGAIN
+# nie rób tego więcej proszę
+
+# python
+__pycache__/
+*.py[cod]
+*.pyo
+.eggs/
+*.egg-info/
+dist/
+build/
+.Python
+
+# virtual envs — Lars uses venv, I use .env folder, Kenji uses conda apparently
+venv/
+.venv/
+env/
+ENV/
+.conda/
+*.egg
+
+# node (frontend dashboard)
+node_modules/
+npm-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# secrets — merde, had a scare last tuesday
+.env
+.env.local
+.env.*.local
+secrets.yaml
+secrets.yml
+config/credentials.json
+# DO NOT commit api_keys.py, I'm looking at you past-me
+api_keys.py
+*_secrets.py
+
+# sensor calibration dumps — these are HUGE and also somewhat proprietary
+calibration_dumps/
+*.caldump
+*.sensorbin
+raw_ash_samples/
+ash_sample_logs/
+sensor_snapshots/
+# the iceland rig dumps alone are like 40gb, ja det er ikke en vits
+
+# payout calculation scratch files / actuary exports
+payout_scratch/
+actuary_exports/
+*.payout_tmp
+parametric_calc_local/
+
+# local dev db
+*.sqlite
+*.sqlite3
+db_local/
+local_db_backup/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS stuff
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# logs
+logs/
+*.log
+sensor_errors*.txt
+
+# coverage / testing artifacts
+.coverage
+htmlcov/
+.pytest_cache/
+.tox/
+
+# terraform state (infra for the payout trigger lambdas)
+*.tfstate
+*.tfstate.backup
+.terraform/
+# TODO: move these to remote backend — blocked since Feb 19, ticket TEPH-304
+
+# docker
+*.pid
+
+# misc
+*.bak
+*.orig
+tmp/
+scratch/
+# временно — не удалять
